@@ -64,6 +64,31 @@ scenery|풍경|The scenery was breathtaking.|풍경이 숨 막히게 아름다�
 forecast|예보|The forecast says it will snow.|예보에 눈이 온대요.
 humidity|습도|The humidity is high in summer.|여름에는 습도가 높아요.
 drought|가뭄|The drought damaged the crops.|가뭄이 농작물에 피해를 줬어요.
+acquaintance|아는 사람|He is just an acquaintance.|그냥 아는 사람이에요.
+anniversary|기념일|Today is our anniversary.|오늘은 우리 기념일이에요.
+applicant|지원자|Each applicant gets an interview.|지원자마다 면접을 봐요.
+attitude|태도|I like your positive attitude.|긍정적인 태도가 좋아요.
+balance|잔액, 균형|Check your account balance.|계좌 잔액을 확인하세요.
+behavior|행동|His behavior surprised me.|그의 행동에 놀랐어요.
+capacity|수용량, 용량|The hall is filled to capacity.|강당이 꽉 찼어요.
+checkup|건강 검진|I get a checkup every year.|해마다 건강 검진을 받아요.
+complaint|불만|We received a complaint.|불만이 접수됐어요.
+container|용기|Put it in a container.|용기에 담으세요.
+convenience|편리함|I love the convenience of online shopping.|온라인 쇼핑의 편리함이 좋아요.
+deposit|보증금, 예금|The deposit is refundable.|보증금은 돌려받아요.
+district|지역, 구|This district is quiet.|이 지역은 조용해요.
+agreement|합의|We reached an agreement.|합의에 이르렀어요.
+facility|시설|The facility closes at ten.|시설은 10시에 문을 닫아요.
+habitat|서식지|The park is a habitat for birds.|그 공원은 새들의 서식지예요.
+instruction|설명, 지시|Read each instruction carefully.|설명을 하나씩 잘 읽으세요.
+maintenance|유지 보수|The elevator is under maintenance.|승강기는 점검 중이에요.
+occupation|직업|Please write your occupation.|직업을 적어 주세요.
+portion|1인분, 부분|The portion was too big.|1인분 양이 너무 많았어요.
+quantity|수량|Please check the quantity.|수량을 확인해 주세요.
+resident|거주자|Only a resident can park here.|거주자만 주차할 수 있어요.
+shortage|부족|There is a water shortage.|물이 부족해요.
+surroundings|주변 환경|I enjoy the peaceful surroundings.|평화로운 주변 환경이 좋아요.
+transaction|거래|The transaction was completed.|거래가 완료됐어요.
 `,
 2: `
 accomplish|성취하다|You can accomplish a lot in a year.|1년이면 많은 것을 이룰 수 있어요.
@@ -131,6 +156,36 @@ reveal|드러내다|Don't reveal the ending.|결말을 말하지 마세요.
 suffer|시달리다|Many people suffer from back pain.|많은 사람이 허리 통증에 시달려요.
 sustain|지속하다|It is hard to sustain this pace.|이 속도를 유지하기는 힘들어요.
 tolerate|참다, 견디다|I can't tolerate the cold.|추위를 못 견뎌요.
+abandon|버리다, 포기하다|Never abandon your goal.|목표를 절대 포기하지 마세요.
+accumulate|쌓이다, 모으다|Small savings accumulate over time.|작은 저축은 시간이 지나며 쌓여요.
+allocate|배분하다|I allocate an hour for study.|공부에 한 시간을 배정해요.
+apologize|사과하다|I want to apologize for the mistake.|실수를 사과하고 싶어요.
+assist|돕다|May I assist you?|도와드릴까요?
+collapse|무너지다|The old wall may collapse.|오래된 벽이 무너질 수 있어요.
+compare|비교하다|Compare the prices before you buy.|사기 전에 가격을 비교하세요.
+compromise|타협하다|We had to compromise.|우리는 타협해야 했어요.
+conceal|숨기다|He tried to conceal his feelings.|그는 감정을 숨기려 했어요.
+criticize|비판하다|It is easy to criticize others.|남을 비판하기는 쉬워요.
+dedicate|바치다, 전념하다|I dedicate my mornings to English.|아침은 영어에 쏟아요.
+demonstrate|보여 주다, 입증하다|Let me demonstrate how it works.|작동법을 보여 드릴게요.
+discourage|낙담시키다|Don't let mistakes discourage you.|실수에 낙담하지 마세요.
+eliminate|제거하다|We can't eliminate all risks.|모든 위험을 없앨 수는 없어요.
+enhance|높이다, 향상하다|Good lighting can enhance your mood.|좋은 조명은 기분을 좋게 해요.
+exceed|초과하다|Don't exceed the speed limit.|제한 속도를 넘지 마세요.
+exhibit|전시하다|They will exhibit her paintings.|그녀의 그림을 전시할 거예요.
+fulfill|이루다, 이행하다|I want to fulfill my promise.|약속을 지키고 싶어요.
+implement|실행하다|It is time to implement the plan.|계획을 실행할 때예요.
+inquire|문의하다|I'm calling to inquire about a room.|방을 문의하려고 전화했어요.
+interfere|간섭하다|I don't want to interfere.|간섭하고 싶지 않아요.
+interpret|해석하다|How do you interpret this?|이걸 어떻게 해석하세요?
+interrupt|끼어들다, 방해하다|Sorry to interrupt you.|말 끊어서 미안해요.
+neglect|소홀히 하다|Don't neglect your health.|건강을 소홀히 하지 마세요.
+perceive|인지하다|People perceive colors differently.|사람마다 색을 다르게 인지해요.
+preserve|보존하다|Salt helps preserve food.|소금은 음식 보존에 도움이 돼요.
+reinforce|강화하다|Review will reinforce your memory.|복습하면 기억이 강화돼요.
+relieve|덜어 주다|Music can relieve stress.|음악은 스트레스를 덜어 줘요.
+restore|복원하다|I need to restore my files.|파일을 복원해야 해요.
+transform|바꾸다|Small habits can transform your life.|작은 습관이 삶을 바꿀 수 있어요.
 `,
 3: `
 reluctant|꺼리는|I was reluctant to say no.|거절하기가 꺼려졌어요.
@@ -187,5 +242,59 @@ consequence|결과|Every choice has a consequence.|모든 선택에는 결과가
 circumstance|상황, 사정|Under no circumstance should you give up.|어떤 상황에서도 포기하면 안 돼요.
 obstacle|장애물|Fear is the biggest obstacle.|두려움이 가장 큰 장애물이에요.
 priority|우선순위|Health is my top priority.|건강이 최우선이에요.
+abundant|풍부한|Korea has abundant mountain scenery.|한국은 산 풍경이 풍부해요.
+accurate|틀림없는, 정밀한|Is this information accurate?|이 정보 정확한가요?
+ambitious|야심 찬|That is an ambitious plan.|야심 찬 계획이네요.
+anxious|불안해하는|I feel anxious before exams.|시험 전에는 불안해요.
+awkward|어색한|There was an awkward silence.|어색한 침묵이 흘렀어요.
+brief|짧은, 간단한|Let's take a brief break.|잠깐 쉽시다.
+capable|능력 있는|You are capable of more.|당신은 더 잘할 수 있어요.
+cautious|조심스러운|Be cautious on icy roads.|빙판길에서는 조심하세요.
+complicated|복잡한|The rules are complicated.|규칙이 복잡해요.
+confident|자신 있는|Speak in a confident voice.|자신 있는 목소리로 말하세요.
+curious|궁금한|I'm curious about your job.|당신 직업이 궁금해요.
+decent|괜찮은, 제대로 된|I need a decent meal.|제대로 된 식사가 필요해요.
+dependent|의존하는|I'm too dependent on my phone.|휴대폰에 너무 의존해요.
+desperate|간절한|I'm desperate for some sleep.|잠이 너무 간절해요.
+eager|몹시 하고 싶어 하는|She is eager to learn.|그녀는 배우려는 열의가 커요.
+economical|경제적인, 절약되는|A small car is more economical.|작은 차가 더 경제적이에요.
+enthusiastic|열정적인|The crowd was enthusiastic.|관중은 열광적이었어요.
+essential|필수적인|Water is essential for life.|물은 생명에 필수예요.
+excessive|지나친|Excessive caffeine keeps me awake.|카페인을 너무 많이 먹으면 잠이 안 와요.
+fragile|깨지기 쉬운|This box is fragile.|이 상자는 깨지기 쉬워요.
+hazardous|위험한|Smoking is hazardous to health.|흡연은 건강에 위험해요.
+humble|겸손한|He stays humble despite success.|그는 성공해도 겸손해요.
+identical|똑같은|The two bags are identical.|두 가방은 똑같아요.
+impressive|인상적인|Your progress is impressive.|실력 향상이 인상적이에요.
+intense|강렬한, 극심한|The workout was intense.|운동 강도가 셌어요.
+mandatory|의무적인|A helmet is mandatory.|헬멧 착용은 의무예요.
+mature|성숙한|She is mature for her age.|그녀는 나이에 비해 성숙해요.
+modest|수수한, 겸손한|They live in a modest house.|그들은 소박한 집에 살아요.
+mutual|서로의|We have a mutual friend.|우리는 함께 아는 친구가 있어요.
+obvious|분명한|The answer is obvious.|답은 뻔해요.
+optimistic|낙관적인|I'm optimistic about the new year.|새해가 잘 풀릴 것 같아요.
+outstanding|뛰어난|She did an outstanding job.|그녀는 정말 훌륭히 해냈어요.
+potential|잠재적인|We found a potential problem.|잠재적인 문제를 발견했어요.
+profound|깊은, 심오한|The book had a profound effect.|그 책은 깊은 영향을 줬어요.
+prompt|신속한|Thank you for your prompt reply.|빠른 답장 감사해요.
+relevant|관련 있는|Is this relevant to the topic?|이게 주제와 관련 있나요?
+remarkable|놀라운|That is a remarkable change.|놀라운 변화예요.
+ridiculous|터무니없는|The price is ridiculous.|가격이 말도 안 돼요.
+rigid|엄격한, 뻣뻣한|My schedule is not rigid.|제 일정은 빡빡하게 고정돼 있지 않아요.
+severe|심각한|I have a severe headache.|두통이 심해요.
+significant|중요한, 유의미한|There is a significant difference.|큰 차이가 있어요.
+skeptical|회의적인|I'm skeptical about the news.|그 소식은 의심스러워요.
+stubborn|고집 센|My brother is stubborn.|제 형제는 고집이 세요.
+subtle|미묘한|There is a subtle difference.|미묘한 차이가 있어요.
+tremendous|엄청난|It takes tremendous patience.|엄청난 인내심이 필요해요.
+versatile|다용도의|This is a versatile jacket.|이 재킷은 여러모로 입기 좋아요.
+willing|기꺼이 하는|I'm willing to help.|기꺼이 도울게요.
+approximately|대략|It takes approximately an hour.|대략 한 시간 걸려요.
+consequently|따라서|I slept late and consequently missed the bus.|늦잠을 자서 버스를 놓쳤어요.
+definitely|분명히, 꼭|I'll definitely be there.|꼭 갈게요.
+frankly|솔직히 말해|Frankly, I don't care.|솔직히 상관없어요.
+moreover|게다가|It's cheap; moreover, it's close.|싸고 게다가 가까워요.
+simultaneously|동시에|I can't listen and write simultaneously.|들으면서 동시에 쓰지는 못해요.
+thoroughly|속속들이, 완전히|Wash your hands thoroughly.|손을 꼼꼼히 씻으세요.
 `
 };
