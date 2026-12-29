@@ -3,6 +3,8 @@
   const TALK_START = '2027-02-01';  // 회화 전환일
   const NEW_PER_DAY = 5;
   const REVIEW_PER_DAY = 5;
+  const TALK_WORDS = 3;             // 회화 기간에 함께 배우는 새 단어 수
+  const TALK_DAY_MAX = 12;          // 회화 기간 하루 최대 문제 수
   const WINDOW = 30;                // 레벨 판정에 쓰는 최근 문제 수
   const PASS = 24;                  // 그중 맞혀야 하는 수 (80%)
   const KEY = 'morning-english';
@@ -46,20 +48,27 @@
   };
 
   // ---------- 오늘의 문제 구성 ----------
+  // 현재 레벨 → 윗 레벨 → 아랫 레벨 순으로 새 문제를 고름
+  function pickNew(kind, count) {
+    const level = state[kind].level;
+    const order = q => q.level >= level ? q.level - level : 10 + level - q.level;
+    return DECK[kind].filter(q => !state.items[id(q)]).sort((a, b) => order(a) - order(b)).slice(0, count);
+  }
+
   function buildToday() {
     const kind = phase();
     const date = today();
     if (state.today && state.today.date === date && state.today.kind === kind) return state.today;
-    const level = state[kind].level;
-    const unseen = DECK[kind].filter(q => !state.items[id(q)]);
-    // 현재 레벨 → 윗 레벨 → 아랫 레벨 순으로 새 문제를 채움
-    const order = q => q.level >= level ? q.level - level : 10 + level - q.level;
-    const news = unseen.sort((a, b) => order(a) - order(b)).slice(0, NEW_PER_DAY);
+    const main = pickNew(kind, NEW_PER_DAY);
+    // 회화 기간에는 새 단어도 함께. 회화가 모자라면 그만큼 단어로 채움
+    const extra = kind === 'talk' ? pickNew('word', TALK_WORDS + NEW_PER_DAY - main.length) : [];
+    const news = [...main, ...extra];
+    const max = kind === 'talk' ? TALK_DAY_MAX : NEW_PER_DAY + REVIEW_PER_DAY;
     // 복습: 틀렸거나 덜 익힌 것, 오래 안 본 것 우선
     const reviews = Object.entries(state.items)
       .filter(([key, v]) => BY_ID.has(key) && v.due <= date)
       .sort((a, b) => a[1].box - b[1].box || a[1].due.localeCompare(b[1].due))
-      .slice(0, REVIEW_PER_DAY + NEW_PER_DAY - news.length)
+      .slice(0, Math.max(max - news.length, 0))
       .map(([key]) => key);
     state.today = { date, kind, queue: [...news.map(id), ...shuffle(reviews)], done: 0, total: news.length + reviews.length, right: 0, missed: [], levelUp: 0 };
     save();
@@ -169,8 +178,8 @@
       card.append(el('p', { className: 'sub', textContent: '무슨 뜻일까요?' }), el('div', { className: 'big', textContent: q.en }), button('발음 듣기', () => speak(q.en)));
       multiple('ko');
     } else if (level === 2) {
-      card.append(el('p', { className: 'sub', textContent: '영어로 고르세요' }), el('div', { className: 'big', textContent: q.ko }),
-        q.kind === 'talk' ? el('p', { className: 'sub', textContent: '상황: ' + q.ex }) : null);
+      card.append(el('p', { className: 'sub', textContent: '영어로 고르세요' }), el('div', { className: 'big', textContent: q.ko }));
+      if (q.kind === 'talk') card.append(el('p', { className: 'sub', textContent: '상황: ' + q.ex }));
       multiple('en');
     } else if (q.kind === 'word') {
       const sentence = blank(q);
@@ -184,8 +193,8 @@
       input.onkeydown = e => { if (e.key === 'Enter') submit(); };
       const ok = button('확인', submit);
       const skip = button('모르겠어요', () => { input.disabled = true; ok.disabled = true; skip.disabled = true; finish(false); }, 'link');
-      card.append(el('p', { className: 'sub', textContent: '철자를 직접 써 보세요' }), el('div', { className: 'big', textContent: q.ko }),
-        sentence ? el('p', { textContent: sentence }) : null);
+      card.append(el('p', { className: 'sub', textContent: '철자를 직접 써 보세요' }), el('div', { className: 'big', textContent: q.ko }));
+      if (sentence) card.append(el('p', { textContent: sentence }));
       area.append(input, ok, skip);
     } else {
       const words = q.en.split(' ');
@@ -232,6 +241,20 @@
     return n;
   }
 
+  function levelCard(kind) {
+    const track = state[kind];
+    const right = track.recent.reduce((s, v) => s + v, 0);
+    const name = kind === 'word' ? '단어' : '회화';
+    const learned = Object.keys(state.items).filter(k => k.startsWith(kind + ':')).length;
+    return el('div', { className: 'card' },
+      el('p', { textContent: `${name} 레벨 ${track.level} · ${LEVEL_NAME[track.level]}` }),
+      track.level < 3
+        ? el('div', { className: 'bar' }, el('i', { style: `width:${Math.min(right / PASS, 1) * 100}%` }))
+        : null,
+      el('p', { className: 'sub', textContent: track.level < 3 ? `최근 ${WINDOW}문제 중 ${PASS}개를 한 번에 맞히면 레벨 업 (현재 ${right}개 / ${track.recent.length}문제)` : '최고 레벨입니다.' }),
+      el('p', { className: 'sub', textContent: `배운 ${kind === 'word' ? '단어' : '표현'} ${learned} / ${DECK[kind].length}개` }));
+  }
+
   function home() {
     if (today() < START && !practice) {
       const days = Math.round((new Date(START + 'T00:00') - new Date(today() + 'T00:00')) / 86400000);
@@ -243,21 +266,13 @@
         button('미리 해보기 (기록 안 남음)', () => { practice = true; state = fresh(); home(); }, 'main'));
     }
     const kind = phase();
-    const track = state[kind];
     const t = buildToday();
-    const right = track.recent.reduce((s, v) => s + v, 0);
     const finished = !t.queue.length;
-    const learned = Object.keys(state.items).filter(k => k.startsWith(kind + ':')).length;
     show(
       el('h1', { textContent: '아침영어' }),
-      el('p', { className: 'sub', textContent: practice ? '미리 해보기 · 기록이 남지 않습니다' : (kind === 'word' ? '1월 · 단어 익히기' : '생활 회화') }),
-      el('div', { className: 'card' },
-        el('p', { textContent: `레벨 ${track.level} · ${LEVEL_NAME[track.level]}` }),
-        track.level < 3
-          ? el('div', { className: 'bar' }, el('i', { style: `width:${Math.min(right / PASS, 1) * 100}%` }))
-          : null,
-        el('p', { className: 'sub', textContent: track.level < 3 ? `최근 ${WINDOW}문제 중 ${PASS}개를 한 번에 맞히면 레벨 업 (현재 ${right}개 / ${track.recent.length}문제)` : '최고 레벨입니다.' }),
-        el('p', { className: 'sub', textContent: `배운 ${kind === 'word' ? '단어' : '표현'} ${learned} / ${DECK[kind].length}개 · 연속 ${streak()}일` })),
+      el('p', { className: 'sub', textContent: `${practice ? '미리 해보기 · 기록이 남지 않습니다' : (kind === 'word' ? '1월 · 단어 익히기' : '생활 회화 + 단어')} · 연속 ${streak()}일` }),
+      levelCard(kind),
+      kind === 'talk' ? levelCard('word') : null,
       t.total === 0 ? el('p', { className: 'center', textContent: '오늘은 복습할 문제가 없습니다.' })
         : finished ? el('p', { className: 'center', textContent: `오늘 공부를 마쳤습니다 (${t.right} / ${t.total}). 내일 또 만나요!` })
           : button(t.done ? '이어서 하기' : `오늘의 ${t.total}문제 시작`, ask, 'main'),
