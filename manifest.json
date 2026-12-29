@@ -1,0 +1,9 @@
+{
+  "name": "아침영어",
+  "short_name": "아침영어",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#fffdf5",
+  "theme_color": "#FFD400",
+  "icons": [{ "src": "icon.png", "sizes": "180x180", "type": "image/png" }]
+}
