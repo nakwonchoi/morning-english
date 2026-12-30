@@ -49,11 +49,8 @@
     // 말하는 중이 아닐 때 cancel()을 하면 아이폰에서 다음 재생이 빠질 수 있음
     if (speechSynthesis.speaking || speechSynthesis.pending) speechSynthesis.cancel();
     utterance = new SpeechSynthesisUtterance(text);
-    utterance.lang = 'en-US'; utterance.rate = 0.85; utterance.volume = 1;
-    const voices = speechSynthesis.getVoices().filter(v => v.lang.replace('_', '-') === 'en-US' && v.localService);
-    const voice = voices.find(v => v.name.startsWith('Samantha')) || voices.find(v => v.default);
-    if (voice) utterance.voice = voice;
-    speechSynthesis.resume();
+    // 음성은 직접 고르지 않고 아이폰 기본 음성에 맡김 (소리 점검에서 소리가 난 방식)
+    utterance.lang = 'en-US'; utterance.rate = 0.85;
     speechSynthesis.speak(utterance);
   };
 
