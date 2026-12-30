@@ -8,6 +8,7 @@
   const WINDOW = 30;                // 레벨 판정에 쓰는 최근 문제 수
   const PASS = 24;                  // 그중 맞혀야 하는 수 (80%)
   const KEY = 'morning-english';
+  const VERSION = '12.30-2';        // 폰에 새 버전이 받아졌는지 확인용
   const LEVEL_NAME = { 1: '기본', 2: '중급', 3: '심화' };
 
   const parse = (src, kind) => Object.entries(src).flatMap(([level, text]) =>
@@ -262,6 +263,8 @@
       el('p', { className: 'sub', textContent: `배운 ${kind === 'word' ? '단어' : '표현'} ${learned} / ${DECK[kind].length}개` }));
   }
 
+  const soundCheck = () => button(`소리 점검 · 버전 ${VERSION}`, () => { location.href = 'sound.html'; }, 'link');
+
   function home() {
     if (today() < START && !practice) {
       const days = Math.round((new Date(START + 'T00:00') - new Date(today() + 'T00:00')) / 86400000);
@@ -270,7 +273,8 @@
         el('div', { className: 'card center' },
           el('div', { className: 'big', textContent: `D-${days}` }),
           el('p', { textContent: '1월 1일부터 시작합니다.' })),
-        button('미리 해보기 (기록 안 남음)', () => { practice = true; state = fresh(); home(); }, 'main'));
+        button('미리 해보기 (기록 안 남음)', () => { practice = true; state = fresh(); home(); }, 'main'),
+        soundCheck());
     }
     const kind = phase();
     const t = buildToday();
@@ -284,7 +288,8 @@
         : finished ? el('p', { className: 'center', textContent: `오늘 공부를 마쳤습니다 (${t.right} / ${t.total}). 내일 또 만나요!` })
           : button(t.done ? '이어서 하기' : `오늘의 ${t.total}문제 시작`, ask, 'main'),
       practice ? button('미리 해보기 끝내기', () => { practice = false; state = load(); home(); }, 'link')
-        : button('기록 백업 · 복원', backup, 'link'));
+        : button('기록 백업 · 복원', backup, 'link'),
+      soundCheck());
   }
 
   function backup() {

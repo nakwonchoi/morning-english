@@ -17,6 +17,7 @@
 <button id="b2">2. 아이폰 읽어주기</button>
 <button id="b3">3. 삐 소리</button>
 <pre id="log"></pre>
+<p><a href="./">← 아침영어로 돌아가기</a></p>
 <script>
   const log = m => { document.getElementById('log').textContent += m + '\n'; };
   const session = () => { try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) { log('audioSession 오류'); } };
