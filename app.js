@@ -39,12 +39,22 @@
   };
   const show = (...nodes) => { app.replaceChildren(...nodes.filter(Boolean)); window.scrollTo(0, 0); };
   const button = (text, onclick, cls = '') => el('button', { textContent: text, onclick, className: cls, type: 'button' });
+  // ---------- 발음 재생 ----------
+  let utterance = null;   // 재생 중에 지워지지 않도록 붙잡아 둠
+  if ('speechSynthesis' in window) speechSynthesis.getVoices();   // 음성 목록 미리 불러오기
   const speak = text => {
-    if (!('speechSynthesis' in window)) return;
-    speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(text);
-    u.lang = 'en-US'; u.rate = 0.85;
-    speechSynthesis.speak(u);
+    if (!('speechSynthesis' in window)) return alert('이 화면에서는 발음 듣기를 지원하지 않습니다.');
+    // 지원하는 아이폰에서는 무음 모드여도 소리가 나도록 '재생' 용도로 지정
+    try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch { /* 지원하지 않으면 그대로 */ }
+    // 말하는 중이 아닐 때 cancel()을 하면 아이폰에서 다음 재생이 빠질 수 있음
+    if (speechSynthesis.speaking || speechSynthesis.pending) speechSynthesis.cancel();
+    utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = 'en-US'; utterance.rate = 0.85; utterance.volume = 1;
+    const voices = speechSynthesis.getVoices().filter(v => v.lang.replace('_', '-') === 'en-US' && v.localService);
+    const voice = voices.find(v => v.name.startsWith('Samantha')) || voices.find(v => v.default);
+    if (voice) utterance.voice = voice;
+    speechSynthesis.resume();
+    speechSynthesis.speak(utterance);
   };
 
   // ---------- 오늘의 문제 구성 ----------
